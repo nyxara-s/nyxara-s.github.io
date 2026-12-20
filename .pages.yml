@@ -1,0 +1,48 @@
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+content:
+  - name: garden
+    label: Garden notes
+    type: collection
+    path: src/content/garden
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: category, label: Category, type: string }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: status, label: Status, type: select, options: [Seedling, Growing, Evergreen] }
+      - { name: related, label: Related note slugs, type: string, list: true }
+      - { name: draft, label: Draft, type: boolean }
+      - { name: body, label: Note, type: rich-text }
+  - name: journal
+    label: Journal
+    type: collection
+    path: src/content/journal
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: draft, label: Draft, type: boolean }
+      - { name: body, label: Article, type: rich-text }
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: period, label: Period, type: string }
+      - { name: status, label: Status, type: string }
+      - { name: role, label: Role, type: string }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: draft, label: Draft, type: boolean }
+      - { name: body, label: Project content, type: rich-text }
