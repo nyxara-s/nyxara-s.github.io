@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getCollection,render} from 'astro:content';
+export async function getStaticPaths(){const posts=await getCollection('journal');return posts.map(post=>({params:{slug:post.id},props:{post}}));}
+const {post}=Astro.props;const {Content}=await render(post);
+---
+<BaseLayout title={post.data.title} description={post.data.description}><div class="article-layout"><a class="back" href="/journal/">← Journal</a><header><div class="kicker">Journal · {post.data.date.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div><h1>{post.data.title}</h1><div class="article-meta">{post.data.tags.map(tag=><span>#{tag}</span>)}</div></header><article class="prose"><Content /></article></div></BaseLayout>
