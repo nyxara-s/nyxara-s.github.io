@@ -1,0 +1,7 @@
+---
+import '../styles/global.css';
+const {title='Nyxara — a personal digital garden',description='A personal digital garden, journal, and portfolio'}=Astro.props;
+const path=Astro.url.pathname;
+const links=[['Garden','/garden/'],['Journal','/journal/'],['Projects','/projects/'],['About','/about/'],['Now','/now/']];
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content={description}><title>{title}</title></head><body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><span class="brand-mark">/ /</span> nyxara</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" aria-label="Main navigation">{links.map(([label,href])=><a href={href} aria-current={path.startsWith(href)?'page':undefined}>{label}</a>)}</nav></div></header><main><slot /></main><footer class="footer"><div class="wrap footer-inner"><span>© {new Date().getFullYear()} Nyxara · a living archive</span><span><a href="/search/">Search</a> · <a href="/garden/graph/">Graph</a></span></div></footer><script>const b=document.querySelector('.menu');const n=document.querySelector('.nav');b?.addEventListener('click',()=>{const o=n?.classList.toggle('open');b?.setAttribute('aria-expanded',String(o));});</script></body></html>
