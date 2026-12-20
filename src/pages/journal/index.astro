@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getCollection} from 'astro:content';
+const posts=(await getCollection('journal')).filter(x=>!x.data.draft);
+---
+<BaseLayout title="Journal — Nyxara"><div class="wrap"><header class="page-intro"><div class="kicker">Essays, reflections, and field notes</div><h1>Journal</h1><p>The more personal side of the archive: stories, observations, and attempts to make sense of things.</p></header><div class="grid">{posts.map(post=><a class="card" href={'/journal/'+post.id+'/'}><div class="meta"><span>{post.data.date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span><span>{post.data.tags.join(' · ')}</span></div><h3>{post.data.title}</h3><p>{post.data.description}</p></a>)}</div></div></BaseLayout>
