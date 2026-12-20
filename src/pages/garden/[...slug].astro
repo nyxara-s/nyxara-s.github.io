@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getCollection,render} from 'astro:content';
+export async function getStaticPaths(){const notes=await getCollection('garden');return notes.map(note=>({params:{slug:note.id},props:{note}}));}
+const {note}=Astro.props;const {Content}=await render(note);
+---
+<BaseLayout title={note.data.title} description={note.data.description}><div class="article-layout"><a class="back" href="/garden/">← Garden</a><header><div class="kicker">{note.data.status} · {note.data.category}</div><h1>{note.data.title}</h1><div class="article-meta"><span>{note.data.date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</span>{note.data.tags.map(tag=><span>#{tag}</span>)}</div></header><article class="prose"><Content /></article>{note.data.related.length>0&&<div class="prose"><h2>Related notes</h2><ul>{note.data.related.map(id=><li><a href={'/garden/'+id+'/'}>{id}</a></li>)}</ul></div>}</div></BaseLayout>
