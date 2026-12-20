@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getCollection} from 'astro:content';
+const projects=(await getCollection('projects')).filter(x=>!x.data.draft);
+---
+<BaseLayout title="Projects — Nyxara"><div class="wrap"><header class="page-intro"><div class="kicker">Things made, tested, and explored</div><h1>Projects</h1><p>A record of school work, independent experiments, and creative undertakings. Each one is a snapshot of a question I wanted to pursue.</p></header><div class="grid">{projects.map(project=><a class="card" href={'/projects/'+project.id+'/' }><div class="meta"><span>{project.data.status}</span><span>{project.data.period}</span></div><h3>{project.data.title}</h3><p>{project.data.description}</p></a>)}</div></div></BaseLayout>
